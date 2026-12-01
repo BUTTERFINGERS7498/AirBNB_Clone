@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tsbuildinfo
+
+# local env and scratch
+.env
+.env.local
+.env.*.local
+tmp-filt.txt
+tmp-filt2.txt
+
+# uploaded host photos
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# os
+.DS_Store
+Thumbs.db

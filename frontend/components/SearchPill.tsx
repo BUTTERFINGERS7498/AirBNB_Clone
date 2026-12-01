@@ -300,8 +300,14 @@ export default function SearchPill({
                   checkOut={checkOut}
                   onPick={pickDay}
                   onPrev={() => setMonth(addMonths(month, -1))}
-                  onNext={() => setMonth(addMonths(month, 1))}
                   showPrev
+                />
+                <MonthView
+                  cursor={addMonths(month, 1)}
+                  checkIn={checkIn}
+                  checkOut={checkOut}
+                  onPick={pickDay}
+                  onNext={() => setMonth(addMonths(month, 1))}
                   showNext
                 />
               </div>

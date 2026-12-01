@@ -68,6 +68,30 @@
 
 .header-search-row .search-pill > .search-circle { right: 10px; }
 
+.search-pop-when {
+  left: 0;
+  width: 850px;
+  max-height: none;
+  overflow: visible;
+  padding: 16px 28px 20px;
+}
+
+.search-pop-when .search-pop-title { display: none; }
+
+.search-pop-when .when-switch { margin: 4px auto 20px; }
+
+.search-pop-when .when-months {
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  padding: 0 8px;
+}
+
+.search-pop-when .flex-chips {
+  flex-wrap: nowrap;
+  justify-content: center;
+  padding: 0;
+}
+
 .home-main { padding-top: 63px; }
 
 .home-rail-head { padding-bottom: 18px; }

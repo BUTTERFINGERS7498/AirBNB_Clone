@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import uuid
 from pathlib import Path
 from typing import Annotated
@@ -11,7 +12,11 @@ from app.deps import require_user_id
 
 router = APIRouter(prefix="/api/host", tags=["host"])
 
-UPLOAD_DIR = Path(__file__).resolve().parents[2] / "uploads"
+UPLOAD_DIR = (
+    Path("/tmp/uploads")
+    if os.environ.get("VERCEL")
+    else Path(__file__).resolve().parents[2] / "uploads"
+)
 ALLOWED = {
     "image/jpeg": ".jpg",
     "image/png": ".png",

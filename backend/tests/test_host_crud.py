@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+from datetime import date
+
 from fastapi.testclient import TestClient
 
 
-def test_host_create_edit_delete(client: TestClient, host_id: int) -> None:
+def test_host_create_edit_delete(client: TestClient, host_id: int, guest_id: int) -> None:
     create_payload = {
         "host_id": host_id,
         "title": "Test Goa studio by the dunes",
@@ -59,6 +61,27 @@ def test_host_create_edit_delete(client: TestClient, host_id: int) -> None:
     detail = client.get(f"/api/listings/{listing_id}")
     assert detail.status_code == 200
     assert detail.json()["title"] == "Updated Goa studio by the dunes"
+
+    from app.database import SessionLocal
+    from app.models import Booking, ListingCategory
+
+    db = SessionLocal()
+    try:
+        db.add(ListingCategory(listing_id=listing_id, slug="beach"))
+        db.add(
+            Booking(
+                listing_id=listing_id,
+                guest_id=guest_id,
+                check_in=date(2027, 4, 1),
+                check_out=date(2027, 4, 4),
+                guests=2,
+                status="confirmed",
+                total_price=10000,
+            )
+        )
+        db.commit()
+    finally:
+        db.close()
 
     deleted = client.delete(f"/api/host/listings/{listing_id}", params={"host_id": host_id})
     assert deleted.status_code == 204

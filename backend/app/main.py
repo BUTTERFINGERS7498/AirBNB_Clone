@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from contextlib import asynccontextmanager
 
 from pathlib import Path
@@ -34,12 +35,21 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+_origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "https://airbnb-clone-iota-brown-25.vercel.app",
+]
+_origins.extend(
+    origin.strip()
+    for origin in os.environ.get("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ],
+    allow_origins=_origins,
+    allow_origin_regex=r"https://airbnb-clone.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -50,7 +60,11 @@ app.include_router(bookings.router)
 app.include_router(trips.router)
 app.include_router(host.router)
 app.include_router(uploads.router)
-_uploads = Path(__file__).resolve().parents[1] / "uploads"
+_uploads = (
+    Path("/tmp/uploads")
+    if os.environ.get("VERCEL")
+    else Path(__file__).resolve().parents[1] / "uploads"
+)
 _uploads.mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=str(_uploads)), name="uploads")
 app.include_router(wishlists.router)

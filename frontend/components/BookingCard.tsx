@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBooking, fetchPriceBreakdown } from "@/lib/api";
 import { actingUserId } from "@/lib/session";
 import type { ListingDetail, PriceBreakdown } from "@/lib/types";
 import { formatINR } from "@/lib/format";
+import { DateRangeCalendar } from "./DatePicker";
 import { useToast } from "./ToastProvider";
 
 type BookingCardProps = {
@@ -30,6 +31,27 @@ export default function BookingCard({
   const [breakdown, setBreakdown] = useState<PriceBreakdown | null>(null);
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [datesOpen, setDatesOpen] = useState(false);
+  const [dateFocus, setDateFocus] = useState<"in" | "out">("in");
+  const [guestsOpen, setGuestsOpen] = useState(false);
+  const [claimed, setClaimed] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!datesOpen) return;
+    function onPointer(event: MouseEvent) {
+      if (!cardRef.current?.contains(event.target as Node)) setDatesOpen(false);
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setDatesOpen(false);
+    }
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [datesOpen]);
 
   useEffect(() => {
     if (!checkIn || !checkOut) {
@@ -80,46 +102,97 @@ export default function BookingCard({
     }
   }
 
+  function openDates(field: "in" | "out") {
+    setGuestsOpen(false);
+    setDateFocus(field);
+    setDatesOpen(true);
+  }
+
+  const nights = breakdown?.nights ?? 0;
+  const stayPrice = nights > 0 ? listing.price_per_night * nights : listing.price_per_night;
+  const headline = claimed ? Math.round(stayPrice * 0.9) : stayPrice;
+
   return (
+    <div className="booking-stack" ref={cardRef}>
+      <div className="offer-banner">
+        <TagIcon />
+        <p>
+          <strong>{claimed ? "10% off applied to this stay." : "Take 10% off your next stay."}</strong>
+          <button type="button" onClick={() => toast("10% off a stay booked in the next 48 hours. Checkout on this demo does not charge a card.", "info")}>
+            Terms apply.
+          </button>
+        </p>
+        <button type="button" className="offer-claim" disabled={claimed} onClick={() => { setClaimed(true); toast("10% off applied", "success"); }}>
+          {claimed ? "Claimed" : "Claim"}
+        </button>
+      </div>
     <aside className="booking-card" aria-label="Booking">
       <div className="booking-price-row">
         <div>
-          <strong>{formatINR(listing.price_per_night)}</strong>
-          <span> night</span>
+          <strong>{formatINR(headline)}</strong>
+          <span>{nights > 0 ? ` for ${nights} night${nights === 1 ? "" : "s"}` : " night"}</span>
         </div>
-        {listing.rating_avg != null && (
-          <span className="muted">★ {listing.rating_avg.toFixed(2)} · {listing.review_count} reviews</span>
-        )}
       </div>
 
       <div className="booking-fields">
-        <label>
-          Check-in
-          <input
-            type="date"
-            value={checkIn}
-            onChange={(e) => onDatesChange(e.target.value, checkOut)}
-          />
-        </label>
-        <label>
-          Check-out
-          <input
-            type="date"
-            value={checkOut}
-            onChange={(e) => onDatesChange(checkIn, e.target.value)}
-          />
-        </label>
-        <label className="guests-field">
-          Guests
-          <input
-            type="number"
-            min={1}
-            max={listing.max_guests}
-            value={guests}
-            onChange={(e) => onGuestsChange(Number(e.target.value) || 1)}
-          />
-        </label>
+        <button type="button" className={`date-field ${datesOpen && dateFocus === "in" ? "is-active" : ""}`} onClick={() => openDates("in")}>
+          <span>CHECK-IN</span>
+          <strong>{checkIn ? slashDate(checkIn) : "Add date"}</strong>
+        </button>
+        <button type="button" className={`date-field ${datesOpen && dateFocus === "out" ? "is-active" : ""}`} onClick={() => openDates("out")}>
+          <span>CHECKOUT</span>
+          <strong>{checkOut ? slashDate(checkOut) : "Add date"}</strong>
+        </button>
+        <button
+          type="button"
+          className="guests-field"
+          aria-expanded={guestsOpen}
+          onClick={() => {
+            setDatesOpen(false);
+            setGuestsOpen((open) => !open);
+          }}
+        >
+          <span>GUESTS</span>
+          <strong>{guests} guest{guests === 1 ? "" : "s"}</strong>
+          <ChevronIcon />
+        </button>
+        {guestsOpen ? (
+          <div className="guest-menu" role="listbox" aria-label="Guests">
+            {Array.from({ length: listing.max_guests }, (_, index) => index + 1).map((count) => (
+              <button
+                key={count}
+                type="button"
+                role="option"
+                aria-selected={count === guests}
+                onClick={() => {
+                  onGuestsChange(count);
+                  setGuestsOpen(false);
+                }}
+              >
+                {count} guest{count === 1 ? "" : "s"}
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
+
+      {datesOpen ? (
+        <div className="date-popover">
+          <DateRangeCalendar
+            listingId={listing.id}
+            locationLabel={listing.location_city}
+            checkIn={checkIn}
+            checkOut={checkOut}
+            onChange={onDatesChange}
+            showFields
+            focus={dateFocus}
+            onFocus={setDateFocus}
+            onClose={() => setDatesOpen(false)}
+          />
+        </div>
+      ) : null}
+
+      {checkIn ? <p className="free-cancel">Free cancellation before {cancelBefore(checkIn)}</p> : null}
 
       <button type="button" className="primary-btn reserve-btn" onClick={reserve} disabled={busy}>
         {busy ? "Reserving…" : "Reserve"}
@@ -150,5 +223,46 @@ export default function BookingCard({
         </div>
       )}
     </aside>
+      <button type="button" className="report-listing" onClick={() => toast("Thanks. This listing was reported.", "success")}>
+        <FlagIcon />
+        Report this listing
+      </button>
+    </div>
+  );
+}
+
+function slashDate(iso: string) {
+  const [year, month, day] = iso.split("-");
+  return `${month}/${day}/${year}`;
+}
+
+function cancelBefore(iso: string) {
+  const date = new Date(`${iso}T00:00:00`);
+  date.setDate(date.getDate() - 5);
+  return date.toLocaleDateString("en-IN", { day: "numeric", month: "long" });
+}
+
+function TagIcon() {
+  return (
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <path fill="#008a05" d="M6 8.5A2.5 2.5 0 0 1 8.5 6H16l10 10-8 8L8 14V8.5Z" />
+      <circle cx="12" cy="12" r="1.6" fill="#fff" />
+    </svg>
+  );
+}
+
+function ChevronIcon() {
+  return (
+    <svg className="guest-chevron" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+      <path fill="none" stroke="#222" strokeWidth="3" d="M8 12l8 8 8-8" />
+    </svg>
+  );
+}
+
+function FlagIcon() {
+  return (
+    <svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+      <path fill="#222" d="M8 4h2v24H8zM12 6h12l-2.5 5L24 16H12z" />
+    </svg>
   );
 }

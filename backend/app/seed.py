@@ -654,7 +654,10 @@ _COUNTRY = {
 
 def _catalog_entries() -> list[dict]:
     repo = Path(__file__).resolve().parents[2]
-    rails = (repo / "frontend" / "lib" / "homeRails.ts").read_text(encoding="utf-8")
+    rails_path = repo / "frontend" / "lib" / "homeRails.ts"
+    if not rails_path.is_file():
+        return []
+    rails = rails_path.read_text(encoding="utf-8")
     entries: list[dict] = []
     for kind, query, cards in re.findall(
         r'"kind": "(stay|service)"\s*,\s*"query": "([^"]+)"\s*,\s*"cards": \[(.*?)\]\s*\}',

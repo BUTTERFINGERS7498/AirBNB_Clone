@@ -54,8 +54,8 @@ export default function PlaceMap({ markers }: { markers?: MapMarker[] }) {
       if (!alive || !host.current) return;
       const created = L.map(host.current, { zoomControl: false, scrollWheelZoom: true });
       created.attributionControl.setPrefix("");
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
-        attribution: "Tiles &copy; Esri",
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 19,
       }).addTo(created);
       L.control.zoom({ position: "topright" }).addTo(created);
@@ -86,7 +86,7 @@ export default function PlaceMap({ markers }: { markers?: MapMarker[] }) {
           { padding: [48, 48], maxZoom: explicit.some((m) => m.kind === "price") ? 12 : 6 },
         );
       } else if (explicit && explicit.length === 1) {
-        created.setView([explicit[0].lat, explicit[0].lng], 12);
+        created.setView([explicit[0].lat, explicit[0].lng], 15);
       } else if (priced.length > 1) {
         created.fitBounds(
           L.latLngBounds(priced.map((m) => [m.lat, m.lng] as [number, number])),

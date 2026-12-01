@@ -1,12 +1,28 @@
 from __future__ import annotations
 
 import os
+import shutil
 from collections.abc import Generator
+from pathlib import Path
 
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 DEFAULT_DB_URL = "sqlite:///./airbnb_india.db"
+
+
+def prepare_database_url() -> None:
+    """On Vercel the project directory is read-only, so the seeded SQLite file is copied to /tmp."""
+    if os.environ.get("DATABASE_URL") or not os.environ.get("VERCEL"):
+        return
+    source = Path(__file__).resolve().parents[1] / "airbnb_india.db"
+    target = Path("/tmp/airbnb_india.db")
+    if source.is_file() and not target.exists():
+        shutil.copy(source, target)
+    os.environ["DATABASE_URL"] = "sqlite:////tmp/airbnb_india.db"
+
+
+prepare_database_url()
 
 
 def get_database_url() -> str:

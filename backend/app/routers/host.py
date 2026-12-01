@@ -6,12 +6,22 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
+from sqlalchemy import delete as sql_delete
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from app.database import get_db
 from app.deps import get_user_or_404, require_host
-from app.models import Amenity, Booking, Listing, ListingPhoto
+from app.models import (
+    Amenity,
+    Booking,
+    Listing,
+    ListingAmenity,
+    ListingCategory,
+    ListingPhoto,
+    Review,
+    WishlistItem,
+)
 from app.serializers import booking_dict, listing_card, load_listing_query, rating_stats
 
 router = APIRouter(prefix="/api/host/listings", tags=["host"])
@@ -216,5 +226,11 @@ def delete_listing(
     host = get_user_or_404(db, host_id)
     require_host(host)
     listing = _owned_listing(db, listing_id, host_id)
-    db.delete(listing)
+    owned_id = listing.id
+    # Category links have no ORM cascade, and SQLite rejects the parent delete
+    # while bookings, reviews, or wishlist rows still reference the listing.
+    db.expunge_all()
+    for model in (ListingPhoto, ListingAmenity, ListingCategory, Review, Booking, WishlistItem):
+        db.execute(sql_delete(model).where(model.listing_id == owned_id))
+    db.execute(sql_delete(Listing).where(Listing.id == owned_id))
     db.commit()

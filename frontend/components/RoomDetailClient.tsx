@@ -73,7 +73,16 @@ export default function RoomDetailClient({
         </div>
       </div>
 
-      <PhotoGallery photos={listing.photo_urls} title={listing.title} />
+      <PhotoGallery
+        photos={listing.photo_urls}
+        title={listing.title}
+        bedrooms={listing.bedrooms}
+        bathrooms={listing.bathrooms}
+        amenities={listing.amenities.map((amenity) => amenity.name)}
+        listingId={listing.id}
+        saveHint={listing.location_city}
+        onShare={share}
+      />
 
       <div className="room-layout">
         <div>

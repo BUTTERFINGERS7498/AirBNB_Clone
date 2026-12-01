@@ -9,9 +9,10 @@ type WishlistButtonProps = {
   listingId: number;
   hint?: string;
   className?: string;
+  variant?: "icon" | "label";
 };
 
-export default function WishlistButton({ listingId, hint = "", className = "" }: WishlistButtonProps) {
+export default function WishlistButton({ listingId, hint = "", className = "", variant = "icon" }: WishlistButtonProps) {
   const { toast } = useToast();
   const wishlists = useWishlists();
   const saved = wishlists.saved(listingId);
@@ -21,7 +22,7 @@ export default function WishlistButton({ listingId, hint = "", className = "" }:
     <>
       <button
         type="button"
-        className={`wishlist-btn ${saved ? "saved" : ""} ${className}`}
+        className={`${variant === "label" ? "tour-save" : "wishlist-btn"} ${saved ? "saved" : ""} ${className}`}
         aria-label={saved ? "Saved" : "Save"}
         aria-pressed={saved}
         onClick={(event) => {
@@ -30,14 +31,15 @@ export default function WishlistButton({ listingId, hint = "", className = "" }:
           setOpen(true);
         }}
       >
-        <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width={variant === "label" ? 16 : 24} height={variant === "label" ? 16 : 24} aria-hidden="true">
           <path
             d="M16 28c-0.5 0-1-0.2-1.4-0.5C9.3 23.1 4 18.2 4 12.8 4 9.2 6.9 6.5 10.4 6.5c1.9 0 3.6 0.8 4.8 2.2C16.4 7.3 18.1 6.5 20 6.5 23.5 6.5 26.4 9.2 26.4 12.8c0 5.4-5.3 10.3-10.6 14.7-0.4 0.3-0.9 0.5-1.4 0.5z"
-            fill={saved ? "#FF385C" : "rgba(0,0,0,0.5)"}
-            stroke="#fff"
+            fill={saved ? "#FF385C" : variant === "label" ? "none" : "rgba(0,0,0,0.5)"}
+            stroke={variant === "label" ? (saved ? "#FF385C" : "#222") : "#fff"}
             strokeWidth="2"
           />
         </svg>
+        {variant === "label" ? "Save" : null}
       </button>
       {open
         ? createPortal(

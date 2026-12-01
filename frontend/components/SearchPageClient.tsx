@@ -127,14 +127,12 @@ export default function SearchPageClient({
     <div className="search-layout">
       <section className="search-results">
         <div className="search-toolbar">
-          <div>
-            <h1>
-              {total > 0
-                ? `Over ${total.toLocaleString("en-IN")} homes`
-                : `Search results for ${location}`}
-            </h1>
-            <p className="search-sub">Prices include all fees</p>
-          </div>
+          <h1>
+            {total > 0
+              ? `Over ${total.toLocaleString("en-IN")} homes`
+              : `Search results for ${location}`}
+          </h1>
+          <p className="search-sub">Prices include all fees</p>
         </div>
 
         {error ? (

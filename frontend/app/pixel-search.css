@@ -1,0 +1,182 @@
+/* Search results @ 1440×900 vs airbnb.co.in/s/Goa/homes.
+   Card 303px, image radius 20px, map 650×756 at x≈727 y≈120 radius 20px. */
+
+.search-categories {
+  display: none;
+}
+
+body:has(.search-layout) #header-filters-slot {
+  transform: translateX(-117px);
+}
+
+.search-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 698px;
+  align-items: start;
+  min-height: calc(100vh - 80px);
+}
+
+.search-results {
+  padding: 32px 56px 48px 48px;
+}
+
+.search-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 24px;
+}
+
+.search-results h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+}
+
+.search-sub {
+  margin: 0;
+  color: #222;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.search-layout .listing-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin-top: 0;
+}
+
+.search-layout .listing-card-link {
+  display: block;
+  color: inherit;
+  min-width: 0;
+}
+
+.search-layout .listing-card-media {
+  aspect-ratio: 303 / 227;
+  border-radius: 20px;
+}
+
+.search-layout .listing-badge {
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.search-layout .listing-badge.superhost {
+  display: none;
+}
+
+.search-layout .listing-card-body {
+  padding-top: 12px;
+}
+
+.search-layout .listing-card-top {
+  align-items: baseline;
+  gap: 8px;
+}
+
+.search-layout .listing-card-type {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 19px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.search-layout .listing-card-rating {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+}
+
+.search-layout .listing-card-title,
+.search-layout .listing-card-meta,
+.search-layout .listing-card-dates {
+  margin: 2px 0 0;
+  color: #6a6a6a;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.search-layout .listing-card-price {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.search-layout .listing-card-price strong {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.search-layout .place-map {
+  position: sticky;
+  top: 120px;
+  width: 650px;
+  height: calc(100vh - 144px);
+  margin: 24px 48px 24px auto;
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  justify-self: end;
+}
+
+.leaflet-container a.map-pin {
+  color: #222;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.leaflet-container a.map-pin:hover {
+  background: #222;
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  body:has(.search-layout) #header-filters-slot {
+    transform: none;
+  }
+
+  .search-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .search-layout .place-map {
+    position: relative;
+    top: 0;
+    width: auto;
+    height: 360px;
+    margin: 16px;
+  }
+
+  .search-layout .listing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .search-results {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

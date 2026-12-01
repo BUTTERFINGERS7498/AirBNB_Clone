@@ -39,6 +39,7 @@ export default function RoomDetailClient({
   const [checkOut, setCheckOut] = useState(initialCheckOut);
   const [guests, setGuests] = useState(initialGuests);
   const [showAmenities, setShowAmenities] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const place = listing.location_area
     ? `${listing.location_area}, ${listing.location_city}`
     : `${listing.location_city}, ${listing.country}`;
@@ -65,11 +66,10 @@ export default function RoomDetailClient({
         <h1>{listing.title}</h1>
         <div className="room-actions">
           <button type="button" className="ghost-btn" onClick={share}>
+            <ShareIcon />
             Share
           </button>
-          <div style={{ position: "relative", width: 40, height: 40 }}>
-            <WishlistButton listingId={listing.id} hint={listing.location_city} />
-          </div>
+          <WishlistButton listingId={listing.id} hint={listing.location_city} variant="label" />
         </div>
       </div>
 
@@ -96,17 +96,16 @@ export default function RoomDetailClient({
 
           {(listing.guest_favourite || listing.rating_avg != null) && (
             <div className="guest-favourite-box">
-              <div>
+              <div className="gf-award">
+                <Laurel />
                 <strong>{listing.guest_favourite ? "Guest favourite" : "Rated stays"}</strong>
-                <p className="muted" style={{ margin: "4px 0 0" }}>
-                  One of the most loved homes on Airbnb, according to guests
-                </p>
+                <Laurel flip />
               </div>
-              <div style={{ textAlign: "right" }}>
-                <div style={{ fontSize: 22, fontWeight: 700 }}>
-                  {formatRating(listing.rating_avg)}
-                </div>
-                <div className="muted">{listing.review_count} reviews</div>
+              <p className="gf-blurb">One of the most loved homes on Airbnb, according to guests</p>
+              <div className="gf-score">
+                <strong>{formatRating(listing.rating_avg)}</strong>
+                <div className="gf-stars" aria-hidden="true">★★★★★</div>
+                <span className="muted">{listing.review_count} reviews</span>
               </div>
             </div>
           )}
@@ -115,15 +114,18 @@ export default function RoomDetailClient({
             <ul className="highlight-list">
               {listing.host.is_superhost ? (
                 <li>
+                  <MedalIcon />
                   <strong>{listing.host.name.split(" ")[0]} is a Superhost</strong>
                   <p>Superhosts are experienced, highly rated hosts.</p>
                 </li>
               ) : null}
               <li>
+                <KeyIcon />
                 <strong>Self check-in</strong>
                 <p>Check yourself in with the lockbox.</p>
               </li>
               <li>
+                <PinIcon />
                 <strong>{listing.location_area ? `In ${listing.location_area}` : `In ${listing.location_city}`}</strong>
                 <p>Guests mention the location in their reviews.</p>
               </li>
@@ -153,7 +155,12 @@ export default function RoomDetailClient({
 
           <section className="room-section">
             <h2>About this place</h2>
-            <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.5 }}>{listing.description}</p>
+            <p className={`about-copy${aboutOpen ? " is-open" : ""}`}>{listing.description}</p>
+            {listing.description.length > 220 ? (
+              <button type="button" className="about-more" onClick={() => setAboutOpen((open) => !open)}>
+                {aboutOpen ? "Show less" : "Show more"}
+              </button>
+            ) : null}
           </section>
 
           <section className="room-section">
@@ -164,7 +171,7 @@ export default function RoomDetailClient({
               ))}
             </ul>
             {listing.amenities.length > 10 ? (
-              <button type="button" className="text-btn" onClick={() => setShowAmenities((open) => !open)}>
+              <button type="button" className="show-amenities" onClick={() => setShowAmenities((open) => !open)}>
                 {showAmenities ? "Show less" : `Show all ${listing.amenities.length} amenities`}
               </button>
             ) : null}
@@ -175,6 +182,7 @@ export default function RoomDetailClient({
             <div className="sleep-grid">
               {Array.from({ length: bedrooms }, (_, index) => (
                 <article key={index} className="sleep-card">
+                  <BedIcon />
                   <strong>Bedroom {index + 1}</strong>
                   <p>{bedsEach} {bedsEach === 1 ? "bed" : "beds"}</p>
                 </article>
@@ -197,13 +205,17 @@ export default function RoomDetailClient({
 
           <section className="room-section">
             <h2>
-              ★ {formatRating(listing.rating_avg)} · {listing.review_count} reviews
+              {formatRating(listing.rating_avg)} · {listing.review_count} reviews
             </h2>
             {Object.keys(listing.rating_categories || {}).length > 0 && (
-              <div className="amenities-list" style={{ marginBottom: 20 }}>
+              <div className="rating-bars">
                 {Object.entries(listing.rating_categories).map(([key, value]) => (
-                  <div key={key}>
-                    <strong>{RATING_LABELS[key] ?? key}</strong>: {value.toFixed(1)}
+                  <div key={key} className="rating-bar">
+                    <span>{RATING_LABELS[key] ?? key}</span>
+                    <span className="rating-track" aria-hidden="true">
+                      <span style={{ width: `${Math.min(100, (value / 5) * 100)}%` }} />
+                    </span>
+                    <span>{value.toFixed(1)}</span>
                   </div>
                 ))}
               </div>
@@ -245,24 +257,24 @@ export default function RoomDetailClient({
           <section className="room-section">
             <h2>Meet your host</h2>
             <div className="meet-host">
-              <div className="review-author">
+              <div className="meet-host-id">
                 {listing.host.avatar_url ? (
-                  <Image src={listing.host.avatar_url} alt="" width={64} height={64} unoptimized />
+                  <Image src={listing.host.avatar_url} alt="" width={104} height={104} unoptimized />
                 ) : null}
-                <div>
-                  <strong>{listing.host.name}</strong>
-                  <p className="muted">
-                    {listing.host.is_superhost ? "Superhost · " : ""}
-                    {listing.host.years_hosting} years hosting
-                  </p>
-                </div>
+                <strong>{listing.host.name}</strong>
+                <p className="muted">
+                  {listing.host.is_superhost ? "Superhost · " : ""}
+                  {listing.host.years_hosting} years hosting
+                </p>
               </div>
-              <p>{listing.host.bio || `${listing.host.name} hosts this ${listing.property_type.toLowerCase()} in ${place}.`}</p>
-              <p>Identity verified</p>
-              <p className="muted">Response rate: 100% · Responds within an hour</p>
-              <div className="meet-host-actions">
-                <Link href="/messages" className="text-btn">Message host</Link>
-                <Link href="/account/identity" className="text-btn">Identity verification</Link>
+              <div className="meet-host-bio">
+                <p>{listing.host.bio || `${listing.host.name} hosts this ${listing.property_type.toLowerCase()} in ${place}.`}</p>
+                <p>Identity verified</p>
+                <p className="muted">Response rate: 100% · Responds within an hour</p>
+                <div className="meet-host-actions">
+                  <Link href="/messages" className="text-btn">Message host</Link>
+                  <Link href="/account/identity" className="text-btn">Identity verification</Link>
+                </div>
               </div>
             </div>
           </section>
@@ -308,5 +320,58 @@ export default function RoomDetailClient({
         />
       </div>
     </main>
+  );
+}
+
+function ShareIcon() {
+  return (
+    <svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true">
+      <path d="M16 4v16M10 10l6-6 6 6" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M6 18v8h20v-8" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Laurel({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg className={flip ? "laurel flip" : "laurel"} viewBox="0 0 24 40" width="20" height="36" aria-hidden="true">
+      <path d="M12 2c1.2 4 .8 8-.4 12" fill="none" stroke="#222" strokeWidth="1.2" />
+      <path d="M12 6C8 7.2 5 10 3.5 14M12 12c-4 .6-7 4-8 8M12 18c-3.5 1.2-6 4.5-6.5 9" fill="none" stroke="#222" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function MedalIcon() {
+  return (
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <circle cx="16" cy="14" r="7" fill="none" stroke="#222" strokeWidth="1.6" />
+      <path d="M12 20.5 10 28l6-3 6 3-2-7.5" fill="none" stroke="#222" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function KeyIcon() {
+  return (
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <circle cx="11" cy="16" r="5" fill="none" stroke="#222" strokeWidth="1.6" />
+      <path d="M15.5 16H28m-4 0v3m-4-3v3" fill="none" stroke="#222" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function PinIcon() {
+  return (
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <path d="M16 28s8-8.2 8-14a8 8 0 1 0-16 0c0 5.8 8 14 8 14z" fill="none" stroke="#222" strokeWidth="1.6" />
+      <circle cx="16" cy="14" r="2.4" fill="#222" />
+    </svg>
+  );
+}
+
+function BedIcon() {
+  return (
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+      <path d="M4 22V12m0 6h24v4M8 18v-3a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3" fill="none" stroke="#222" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }

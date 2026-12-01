@@ -79,6 +79,7 @@ export default function ListingCard({
             </h3>
             <span className="listing-card-rating" aria-label={`${formatRating(listing.rating_avg)} out of 5 average rating, ${listing.review_count} reviews`}>
               ★ {formatRating(listing.rating_avg)}
+              {listing.review_count > 0 ? ` (${listing.review_count})` : ""}
             </span>
           </div>
           <p className="listing-card-title">{listing.title}</p>

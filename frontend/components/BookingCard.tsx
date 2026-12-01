@@ -113,7 +113,11 @@ export default function BookingCard({
     setDatesOpen(true);
   }
 
-  const nights = breakdown?.nights ?? 0;
+  const selectedNights =
+    checkIn && checkOut
+      ? Math.round((new Date(`${checkOut}T00:00:00`).getTime() - new Date(`${checkIn}T00:00:00`).getTime()) / 86400000)
+      : 0;
+  const nights = breakdown?.nights ?? selectedNights;
   const stayPrice = nights > 0 ? listing.price_per_night * nights : listing.price_per_night;
   const headline = claimed ? Math.round(stayPrice * 0.9) : stayPrice;
 

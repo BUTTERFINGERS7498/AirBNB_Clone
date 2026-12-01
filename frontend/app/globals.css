@@ -1070,20 +1070,46 @@ button.compact-seg { border: 0; background: transparent; padding: 0; cursor: poi
 .trip-card .muted { margin: 6px 0; }
 .trip-price { margin: 0; }
 .trip-review { margin: 8px 0 0; font-size: 14px; line-height: 18px; color: #222; }
-.review-open, .review-submit {
-  margin-top: 8px;
-  height: 40px;
+.review-prompt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 28px;
+  padding: 16px;
+  border: 1px solid #222;
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.review-prompt img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; }
+.review-prompt > span:nth-child(2) { display: flex; flex-direction: column; gap: 4px; }
+.review-prompt strong { font-size: 18px; }
+.review-prompt-action { margin-left: auto; font-weight: 600; text-decoration: underline; }
+.review-open { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 10px; }
+.review-open > span { font-weight: 600; }
+.review-submit {
+  margin-top: 0;
+  width: 100%;
+  height: 48px;
   padding: 0 16px;
   border: none;
   border-radius: 8px;
   background: #222;
   color: #fff;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
 }
-.review-submit { margin-top: 0; width: 100%; }
 .review-submit:disabled { background: #ddd; color: #fff; cursor: default; }
+.review-stars.lg { justify-content: center; gap: 8px; margin: 24px 0; }
+.review-stars.lg button { font-size: 40px; }
+.review-step { display: grid; place-items: center; min-height: 160px; }
+.review-dialog header { display: grid; grid-template-columns: 32px 1fr 32px; align-items: center; }
+.review-dialog h2 { text-align: center; font-size: 16px; }
+.review-back { border: 0; background: transparent; font-size: 28px; line-height: 1; cursor: pointer; color: #222; }
 .review-stars { display: inline-flex; gap: 2px; margin-right: 8px; vertical-align: -1px; }
 .review-stars button {
   border: 0;
@@ -1115,8 +1141,7 @@ button.compact-seg { border: 0; background: transparent; padding: 0; cursor: poi
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02), 0 8px 24px rgba(0, 0, 0, 0.1);
   padding: 24px 24px 16px;
 }
-.review-dialog header { display: flex; align-items: center; justify-content: space-between; }
-.review-dialog h2 { margin: 0; font-size: 22px; font-weight: 600; }
+.review-dialog h2 { margin: 0; font-weight: 600; }
 .review-close { border: 0; background: transparent; font-size: 28px; line-height: 1; cursor: pointer; }
 .review-place { margin: 8px 0 16px; color: #6a6a6a; font-size: 14px; }
 .review-block { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; font-size: 16px; font-weight: 600; }

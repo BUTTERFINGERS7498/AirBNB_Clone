@@ -40,13 +40,15 @@ function Stars({
   value,
   onChange,
   label,
+  large = false,
 }: {
   value: number;
   onChange?: (next: number) => void;
   label: string;
+  large?: boolean;
 }) {
   return (
-    <span className="review-stars" role={onChange ? "radiogroup" : "img"} aria-label={label}>
+    <span className={`review-stars${large ? " lg" : ""}`} role={onChange ? "radiogroup" : "img"} aria-label={label}>
       {[1, 2, 3, 4, 5].map((star) => (
         <button
           key={star}
@@ -71,9 +73,26 @@ export default function TripList({ trips }: { trips: Booking[] }) {
   const upcoming = trips.filter((trip) => trip.check_out >= today);
   const past = trips.filter((trip) => trip.check_out < today);
   const [open, setOpen] = useState<Booking | null>(null);
+  const prompt = past.find((trip) => !trip.review) ?? null;
 
   return (
     <>
+      {prompt ? (
+        <button type="button" className="review-prompt" onClick={() => setOpen(prompt)}>
+          <Image
+            src={(prompt.listing as ListingCard)?.photo_urls?.[0] ?? "/placeholder-listing.svg"}
+            alt=""
+            width={72}
+            height={72}
+            unoptimized
+          />
+          <span>
+            <strong>How was your stay?</strong>
+            <span>{(prompt.listing as ListingCard)?.title ?? "Your trip"}</span>
+          </span>
+          <span className="review-prompt-action">Write a review</span>
+        </button>
+      ) : null}
       {upcoming.length ? (
         <section className="trip-section">
           <h2>Upcoming</h2>
@@ -126,9 +145,10 @@ function TripCard({ trip, onReview }: { trip: Booking; onReview?: () => void }) 
             {trip.review.text}
           </p>
         ) : onReview ? (
-          <button type="button" className="review-open" onClick={onReview}>
-            Write a review
-          </button>
+          <div className="review-open">
+            <span>How was your stay?</span>
+            <Stars value={0} onChange={() => onReview()} label="Write a review" />
+          </div>
         ) : null}
       </div>
       <Link href={`/rooms/${slug}`} className="filter-btn">
@@ -148,16 +168,18 @@ function ReviewDialog({
   onSaved: () => void;
 }) {
   const listing = trip.listing as ListingCard;
+  const [step, setStep] = useState(0);
   const [overall, setOverall] = useState(0);
   const [text, setText] = useState("");
   const [scores, setScores] = useState<Scores>(EMPTY_SCORES);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const ready = overall > 0 && text.trim().length >= 10 && CATEGORIES.every(([key]) => scores[key] > 0);
+  const categoriesReady = CATEGORIES.every(([key]) => scores[key] > 0);
+  const textReady = text.trim().length >= 10;
+  const canContinue = step === 0 ? overall > 0 : step === 1 ? categoriesReady : textReady;
 
-  async function submit(event: React.FormEvent) {
-    event.preventDefault();
-    if (!ready || pending) return;
+  async function submit() {
+    if (!textReady || !categoriesReady || overall < 1 || pending) return;
     setPending(true);
     setError(null);
     try {
@@ -183,50 +205,66 @@ function ReviewDialog({
         aria-modal="true"
         aria-labelledby="review-title"
         onMouseDown={(event) => event.stopPropagation()}
-        onSubmit={submit}
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!canContinue) return;
+          if (step < 2) setStep((current) => current + 1);
+          else void submit();
+        }}
       >
         <header>
-          <h2 id="review-title">How was your stay?</h2>
+          {step > 0 ? (
+            <button type="button" className="review-back" aria-label="Back" onClick={() => setStep((current) => current - 1)}>
+              ‹
+            </button>
+          ) : (
+            <span />
+          )}
+          <h2 id="review-title">{step === 2 ? "Write a public review" : "How was your stay?"}</h2>
           <button type="button" className="review-close" aria-label="Close" onClick={onClose}>
             ×
           </button>
         </header>
         <p className="review-place">{listing?.title}</p>
-        <label className="review-block">
-          Overall rating
-          <Stars value={overall} onChange={setOverall} label="Overall rating" />
-        </label>
-        <label className="review-block">
-          Write a public review
-          <textarea
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            minLength={10}
-            maxLength={1000}
-            rows={4}
-            placeholder="Say what stood out about the place and the neighbourhood."
-          />
-        </label>
-        <div className="review-categories">
-          {CATEGORIES.map(([key, label]) => (
-            <div key={key}>
-              <span>{label}</span>
-              <Stars
-                value={scores[key]}
-                label={label}
-                onChange={(next) => setScores((current) => ({ ...current, [key]: next }))}
-              />
-            </div>
-          ))}
-        </div>
+        {step === 0 ? (
+          <div className="review-step">
+            <Stars value={overall} onChange={setOverall} label="Overall rating" large />
+          </div>
+        ) : null}
+        {step === 1 ? (
+          <div className="review-categories">
+            {CATEGORIES.map(([key, label]) => (
+              <div key={key}>
+                <span>{label}</span>
+                <Stars
+                  value={scores[key]}
+                  label={label}
+                  onChange={(next) => setScores((current) => ({ ...current, [key]: next }))}
+                />
+              </div>
+            ))}
+          </div>
+        ) : null}
+        {step === 2 ? (
+          <label className="review-block">
+            <textarea
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+              minLength={10}
+              maxLength={1000}
+              rows={5}
+              placeholder="Say what stood out about the place and the neighbourhood."
+            />
+          </label>
+        ) : null}
         {error ? (
           <p className="error-banner" role="alert">
             {error}
           </p>
         ) : null}
         <footer>
-          <button type="submit" className="review-submit" disabled={!ready || pending}>
-            {pending ? "Submitting…" : "Submit"}
+          <button type="submit" className="review-submit" disabled={!canContinue || pending}>
+            {pending ? "Submitting…" : step === 2 ? "Submit" : "Next"}
           </button>
         </footer>
       </form>

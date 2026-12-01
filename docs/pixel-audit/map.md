@@ -2,6 +2,23 @@
 
 Logged-out guest crawl at 1440×900. Frontend `http://localhost:3000`. No Airbnb login, no passwords. Demo host switch uses the in-app Priya Nair button.
 
+Later sections supersede the first-pass "Dead or failed controls" table. Those rows are a browser network stall (`ERR_NETWORK_IO_SUSPENDED`) and one strict-mode click (`Next month` matched two buttons). After retry, the pages loaded. Facebook, X, and Instagram in the footer were not followed. OpenStreetMap attribution on the map is external and was not followed.
+
+## Confirmed after retry
+
+| Page | Control | Result | Screenshot |
+| --- | --- | --- | --- |
+| /rooms/anjuna-sea-breeze-apartment | Show all photos | photo tour modal | docs/pixel-audit/screenshots/map/28b-photos.png |
+| /rooms/anjuna-sea-breeze-apartment | CHECK-IN | calendar popover, December 2026 and January 2027 | docs/pixel-audit/screenshots/map/30b-checkin.png |
+| /rooms/anjuna-sea-breeze-apartment | Close | calendar closes | docs/pixel-audit/screenshots/map/30c-checkin-closed.png |
+| /rooms/anjuna-sea-breeze-apartment | GUESTS | menu: 1–4 guests | docs/pixel-audit/screenshots/map/32-guests.png |
+| /messages | Explore homes | route / | docs/pixel-audit/screenshots/map/36-messages.png |
+| / | Continue with an empty phone or email | same modal: Enter a phone number or email. | docs/pixel-audit/screenshots/map/18-auth-empty.png |
+| / | Continue with Google | stays on the clone. Role step heading: Continue as | docs/pixel-audit/screenshots/map/19-auth-role.png |
+| / | Switch to hosting | local demo, Priya Nair, route /host | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+
+No control was still dead at the end of the crawl.
+
 ## Pages
 
 | URL | Heading | Screenshot | Notes |
@@ -3028,3 +3045,334 @@ Logged-out guest crawl at 1440×900. Frontend `http://localhost:3000`. No Airbnb
 | http://localhost:3000/host/today | page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/host/today |
 | http://localhost:3000/host/calendar | page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/host/calendar |
 | switch back to traveling and log out | locator.click: Timeout 20000ms exceeded. |
+
+## Second pass
+
+| URL | Heading | Screenshot | Notes |
+| --- | --- | --- | --- |
+| /rooms/anjuna-sea-breeze-apartment |  | docs/pixel-audit/screenshots/map/27b-listing.png | listing top |
+| /homes |  | docs/pixel-audit/screenshots/map/20-homes.png | HTTP 500 |
+| /wishlists |  | docs/pixel-audit/screenshots/map/34-wishlists.png | HTTP 500 |
+| /trips |  | docs/pixel-audit/screenshots/map/35-trips.png | HTTP 500 |
+| /messages |  | docs/pixel-audit/screenshots/map/36-messages.png | HTTP 500 |
+| /host |  | docs/pixel-audit/screenshots/map/37-host-gate.png | HTTP 500 |
+| /account/identity |  | docs/pixel-audit/screenshots/map/38-identity.png | HTTP 500 |
+| /host | Listings | docs/pixel-audit/screenshots/map/67-host-dashboard.png | Priya demo host |
+| /host/today | Today | docs/pixel-audit/screenshots/map/68-host-today.png | host today |
+| /host/calendar | Calendar | docs/pixel-audit/screenshots/map/69-host-calendar.png | host calendar |
+
+| Page | Control | Result | Screenshot |
+| --- | --- | --- | --- |
+| /rooms/anjuna-sea-breeze-apartment | [footer] Support, Hosting, Airbnb, Privacy, Terms, Company details, language, currency, social | same footer as /. Social links are external and were not followed. | docs/pixel-audit/screenshots/map/27b-listing.png |
+| /rooms/anjuna-sea-breeze-apartment | listing panels | CLICK FAILED: locator.click: Timeout 12000ms exceeded. |  |
+| /homes | [footer] Support, Hosting, Airbnb, Privacy, Terms, Company details, language, currency, social | same footer as /. Social links are external and were not followed. | docs/pixel-audit/screenshots/map/20-homes.png |
+| /wishlists | [footer] Support, Hosting, Airbnb, Privacy, Terms, Company details, language, currency, social | same footer as /. Social links are external and were not followed. | docs/pixel-audit/screenshots/map/34-wishlists.png |
+| /trips | [footer] Support, Hosting, Airbnb, Privacy, Terms, Company details, language, currency, social | same footer as /. Social links are external and were not followed. | docs/pixel-audit/screenshots/map/35-trips.png |
+| /messages | [footer] Support, Hosting, Airbnb, Privacy, Terms, Company details, language, currency, social | same footer as /. Social links are external and were not followed. | docs/pixel-audit/screenshots/map/36-messages.png |
+| /host | [footer] Support, Hosting, Airbnb, Privacy, Terms, Company details, language, currency, social | same footer as /. Social links are external and were not followed. | docs/pixel-audit/screenshots/map/37-host-gate.png |
+| /account/identity | [footer] Support, Hosting, Airbnb, Privacy, Terms, Company details, language, currency, social | same footer as /. Social links are external and were not followed. | docs/pixel-audit/screenshots/map/38-identity.png |
+| / | auth role step | CLICK FAILED: locator.click: Timeout 12000ms exceeded. |  |
+| /host | [header] Airbnb home | route / | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | [header] Today | route /host/today | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | [header] Calendar | route /host/calendar | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | [header] Listings | route /host | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | [header] Messages | route /messages | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | [header] Account | button on this page | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | [header] Main navigation menu | button on this page | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Create listing | button on this page | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/anjuna-sea-breeze-apartment | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Edit | button on this page | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Delete | button on this page | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/candolim-pool-villa | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/bengaluru-whitefield-garden-home | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/mysore-7b16a8a8-a091-494f-86fd-4085486f8de2 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/mysore-0f96476b-8283-4c41-ac55-5c7ace48fe99 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/madikeri-954f6b4e-a2ae-4723-8ae1-ba910a427252 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/madikeri-8a6f9d18-ae8b-4ffc-a404-8f445aa78eef | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/mangalore-eca9488b-c6af-4cd5-b649-fedfa1bd3cb8 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/mangalore-899eff6d-cb23-4f39-894c-4db47b305754 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/north-goa-88f23ed2-136e-435b-a086-f219eeda43b6 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/north-goa-79854294-166d-4665-9f25-a633b1cb6564 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/wayanad-c6d487e0-19b7-4722-b80d-b047c9cc1a7b | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/wayanad-a5c78d50-ec18-4b8e-abe4-55f0be47db57 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/south-goa-c0488336-d6a5-4182-852d-4f2fd045e009 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/south-goa-4cfaf38a-9263-4378-b85a-1d929e97e64c | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/ooty-13ce6702-21da-4dac-8401-3f42ef9453b5 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/ooty-a221f1c7-8f0a-4379-b27c-8778d50426b5 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/mumbai-7f1e644e-70e3-4cd0-b8bb-5ac3468231df | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/mumbai-0ce47ec9-d79c-4b38-b9ef-fa5556c8d797 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/dubai-bb4b22b5-62ab-4cbd-9837-7f3ad1b75d85 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/dubai-b0698fe7-1a50-4249-94b2-2e05d06f3117 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/puducherry-ee19dfdf-6a65-4e64-9c92-9192198534e3 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/puducherry-d5294d0e-dc2d-4d55-9a32-0df8d4f90eb8 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/bangkok-bangkok-1 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/bangkok-bangkok-5 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/kuala-lumpur-kuala-lumpur-1 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/kuala-lumpur-kuala-lumpur-5 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/paris-paris-1 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/paris-paris-5 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/tokyo-tokyo-1 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/tokyo-tokyo-5 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/osaka-osaka-1 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/osaka-osaka-5 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/kyoto-kyoto-1 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/kyoto-kyoto-5 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/london-london-1 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/london-london-5 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/rome-rome-1 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/rome-rome-5 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/barcelona-barcelona-1 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/barcelona-barcelona-5 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/ho-chi-minh-city-ho-chi-minh-city-3 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/ho-chi-minh-city-ho-chi-minh-city-7 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/shinjuku-shinjuku-3 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/shinjuku-shinjuku-7 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/jaipur-jaipur-3 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/jaipur-jaipur-7 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/manali-manali-3 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/manali-manali-7 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/udaipur-udaipur-3 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/udaipur-udaipur-7 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/bengaluru-bengaluru-3 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | Open public page | route /rooms/bengaluru-bengaluru-7 | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host | [footer] Support, Hosting, Airbnb, Privacy, Terms, Company details, language, currency, social | same footer as /. Social links are external and were not followed. | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| / | Switch to hosting | local demo, no password. Route /host | docs/pixel-audit/screenshots/map/67-host-dashboard.png |
+| /host/today | [header] Airbnb home | route / | docs/pixel-audit/screenshots/map/68-host-today.png |
+| /host/today | [header] Today | route /host/today | docs/pixel-audit/screenshots/map/68-host-today.png |
+| /host/today | [header] Calendar | route /host/calendar | docs/pixel-audit/screenshots/map/68-host-today.png |
+| /host/today | [header] Listings | route /host | docs/pixel-audit/screenshots/map/68-host-today.png |
+| /host/today | [header] Messages | route /messages | docs/pixel-audit/screenshots/map/68-host-today.png |
+| /host/today | [header] Account | button on this page | docs/pixel-audit/screenshots/map/68-host-today.png |
+| /host/today | [header] Main navigation menu | button on this page | docs/pixel-audit/screenshots/map/68-host-today.png |
+| /host/today | Sea-breeze apartment steps from Anjuna beach | route /rooms/anjuna-sea-breeze-apartment | docs/pixel-audit/screenshots/map/68-host-today.png |
+| /host/today | [footer] Support, Hosting, Airbnb, Privacy, Terms, Company details, language, currency, social | same footer as /. Social links are external and were not followed. | docs/pixel-audit/screenshots/map/68-host-today.png |
+| /host/calendar | [header] Airbnb home | route / | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | [header] Today | route /host/today | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | [header] Calendar | route /host/calendar | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | [header] Listings | route /host | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | [header] Messages | route /messages | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | [header] Account | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | [header] Main navigation menu | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | Previous month | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | Next month | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 1 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 2 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 3 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 4 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 5 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 6 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 7 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 8 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 9 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 10 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 11 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 12 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 13 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 14 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 15 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 16 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 17 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 18 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 19 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 20 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 21 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 22 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 23 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 24 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 25 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 26 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 27 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 28 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 29 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 30 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | 31 | button on this page | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | [footer] Support, Hosting, Airbnb, Privacy, Terms, Company details, language, currency, social | same footer as /. Social links are external and were not followed. | docs/pixel-audit/screenshots/map/69-host-calendar.png |
+| /host/calendar | Switch to traveling | local demo Ananya Shah. Route /host/calendar | docs/pixel-audit/screenshots/map/70-host-menu.png |
+
+## Second-pass failures
+
+| Control | Error |
+| --- | --- |
+| listing panels | locator.click: Timeout 12000ms exceeded. |
+| auth role step | locator.click: Timeout 12000ms exceeded. |
+
+
+## Third pass
+
+| URL | Heading | Screenshot | Notes |
+| --- | --- | --- | --- |
+| /rooms/anjuna-sea-breeze-apartment | This page couldn’t load | docs/pixel-audit/screenshots/map/27b-listing.png | listing |
+| /homes | Guest favourite homes in North Goa › | docs/pixel-audit/screenshots/map/20-homes.png | page |
+| /wishlists | Wishlists | docs/pixel-audit/screenshots/map/34-wishlists.png | page |
+| /trips | Trips | docs/pixel-audit/screenshots/map/35-trips.png | page |
+| /host | Hosting | docs/pixel-audit/screenshots/map/37-host-gate.png | page |
+| /account/identity | Verify your identity | docs/pixel-audit/screenshots/map/38-identity.png | page |
+| /info/help-centre | Help Centre | docs/pixel-audit/screenshots/map/39-info-help-centre.png | info |
+| /info/safety | Get help with a safety issue | docs/pixel-audit/screenshots/map/40-info-safety.png | info |
+| /info/aircover | AirCover | docs/pixel-audit/screenshots/map/41-info-aircover.png | info |
+| /info/anti-discrimination | Anti-discrimination | docs/pixel-audit/screenshots/map/42-info-anti-discrimination.png | info |
+| /info/disability-support | Disability support | docs/pixel-audit/screenshots/map/43-info-disability-support.png | info |
+| /info/cancellation | Cancellation options | docs/pixel-audit/screenshots/map/44-info-cancellation.png | info |
+| /info/neighbourhood | Report neighbourhood concern | docs/pixel-audit/screenshots/map/45-info-neighbourhood.png | info |
+| /info/host-home | Airbnb your home | docs/pixel-audit/screenshots/map/46-info-host-home.png | info |
+| /info/host-hotel | Airbnb your hotel | docs/pixel-audit/screenshots/map/47-info-host-hotel.png | info |
+| /info/host-experience | Airbnb your experience | docs/pixel-audit/screenshots/map/48-info-host-experience.png | info |
+| /info/host-service | Airbnb your service | docs/pixel-audit/screenshots/map/49-info-host-service.png | info |
+| /info/aircover-hosts | AirCover for Hosts | docs/pixel-audit/screenshots/map/50-info-aircover-hosts.png | info |
+| /info/hosting-resources | Hosting resources | docs/pixel-audit/screenshots/map/51-info-hosting-resources.png | info |
+| /info/community | Community Centre | docs/pixel-audit/screenshots/map/52-info-community.png | info |
+| /info/hosting-responsibly | Hosting responsibly | docs/pixel-audit/screenshots/map/53-info-hosting-responsibly.png | info |
+| /info/hosting-class | Join a free hosting class | docs/pixel-audit/screenshots/map/54-info-hosting-class.png | info |
+| /info/co-host | Find a co-host | docs/pixel-audit/screenshots/map/55-info-co-host.png | info |
+| /info/refer-host | Refer a host | docs/pixel-audit/screenshots/map/56-info-refer-host.png | info |
+| /info/summer-release | 2026 Summer Release | docs/pixel-audit/screenshots/map/57-info-summer-release.png | info |
+| /info/newsroom | Newsroom | docs/pixel-audit/screenshots/map/58-info-newsroom.png | info |
+| /info/careers |  | docs/pixel-audit/screenshots/map/59-info-careers.png | info |
+| /info/investors |  | docs/pixel-audit/screenshots/map/60-info-investors.png | info |
+| /info/refer-experiences |  | docs/pixel-audit/screenshots/map/61-info-refer-experiences.png | info |
+| /info/refer-services |  | docs/pixel-audit/screenshots/map/62-info-refer-services.png | info |
+| /info/emergency-stays | Airbnb.org emergency stays | docs/pixel-audit/screenshots/map/63-info-emergency-stays.png | info |
+| /info/privacy | Privacy | docs/pixel-audit/screenshots/map/64-info-privacy.png | info |
+| /info/terms | Terms | docs/pixel-audit/screenshots/map/65-info-terms.png | info |
+| /info/company-details | Company details | docs/pixel-audit/screenshots/map/66-info-company-details.png | info |
+
+| Page | Control | Result | Screenshot |
+| --- | --- | --- | --- |
+| /rooms/anjuna-sea-breeze-apartment | listing | CLICK FAILED: locator.click: Timeout 5000ms exceeded. |  |
+| /homes | Previous | button on this page | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | Next | button on this page | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | Guest favourite ♡ Flat in Calangute ₹10,420 for 2 nights · ★ 5.0 | route /s/Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | Guest favourite ♡ Flat in Goa ₹18,822 for 2 nights · ★ 4.93 | route /s/Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Apartment in Goa ₹10,410 for 2 nights · ★ 4.96 | route /s/Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | Guest favourite ♡ Flat in Assagao ₹16,025 for 2 nights · ★ 4.89 | route /s/Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | Guest favourite ♡ Apartment in Candolim ₹14,500 for 2 nights · ★ 4.87 | route /s/Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | Guest favourite ♡ Flat in Calangute ₹8,410 for 2 nights · ★ 4.99 | route /s/Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | Guest favourite ♡ Flat in North Goa ₹13,000 for 2 nights · ★ 5.0 | route /s/Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | Guest favourite ♡ Flat in Candolim ₹14,382 for 2 nights · ★ 4.81 | route /s/Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Villa in Mysore ₹10,400 for 2 nights · ★ 4.97 | route /s/Mysore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Mysore ₹15,577 for 2 nights · ★ 4.89 | route /s/Mysore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Mysore ₹11,670 for 2 nights · ★ 4.96 | route /s/Mysore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Mysore ₹5,360 for 2 nights · ★ 4.89 | route /s/Mysore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Kuvempu Nagar ₹12,900 for 2 nights · ★ 5.0 | route /s/Mysore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Mysore ₹7,350 for 2 nights · ★ 5.0 | route /s/Mysore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Mysore ₹9,558 for 2 nights · ★ 4.93 | route /s/Mysore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Mysore ₹9,200 for 2 nights · ★ 4.88 | route /s/Mysore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | See all | route /s/Mysore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Farm stay in Cherambane ₹1,808 for 2 nights · ★ 4.9 | route /s/Madikeri | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Madikeri ₹10,400 for 2 nights · ★ 4.92 | route /s/Madikeri | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Madikeri ₹21,560 for 2 nights · ★ 4.88 | route /s/Madikeri | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Madikeri ₹7,800 for 2 nights · ★ 5.0 | route /s/Madikeri | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Bungalow in Gonikoppal ₹11,600 for 2 nights · ★ 4.87 | route /s/Madikeri | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Kodagu ₹17,218 for 2 nights · ★ 5.0 | route /s/Madikeri | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Farm stay in Kushalnagar ₹8,700 for 2 nights · ★ 5.0 | route /s/Madikeri | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Madikeri ₹4,230 for 2 nights · ★ 4.82 | route /s/Madikeri | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | See all | route /s/Madikeri | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Surathkal ₹44,000 for 2 nights · ★ 5.0 | route /s/Mangalore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Apartment in Mangalore ₹8,840 for 2 nights · ★ 4.98 | route /s/Mangalore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Tiny home in Mangalore ₹4,900 for 2 nights · ★ 4.85 | route /s/Mangalore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Mangalore ₹10,000 for 2 nights · ★ 4.93 | route /s/Mangalore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Mangalore ₹6,580 for 2 nights · ★ 4.88 | route /s/Mangalore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Mangalore ₹6,658 for 2 nights · ★ 4.94 | route /s/Mangalore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Room in Mangalore ₹7,254 for 2 nights · ★ 5.0 | route /s/Mangalore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Mangalore ₹13,776 for 2 nights · ★ 4.86 | route /s/Mangalore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | See all | route /s/Mangalore | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Calangute ₹10,420 for 2 nights · ★ 5.0 | route /s/North%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Calangute ₹9,700 for 2 nights · ★ 4.88 | route /s/North%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Arpora ₹18,200 for 2 nights · ★ 4.9 | route /s/North%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Apartment in Goa ₹10,410 for 2 nights · ★ 4.96 | route /s/North%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Parra ₹15,000 for 2 nights · ★ 5.0 | route /s/North%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Goa ₹18,822 for 2 nights · ★ 4.93 | route /s/North%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in North Goa ₹13,000 for 2 nights · ★ 5.0 | route /s/North%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Apartment in Candolim ₹14,500 for 2 nights · ★ 4.87 | route /s/North%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | See all | route /s/North%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Room in Cherukattoor ₹7,800 for 2 nights · ★ 5.0 | route /s/Wayanad | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Vayittiri ₹6,080 for 2 nights · ★ 5.0 | route /s/Wayanad | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Tower in Kalpetta ₹29,700 for 2 nights · ★ 5.0 | route /s/Wayanad | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Farm stay in Thavinhal ₹9,005 for 2 nights · ★ 4.89 | route /s/Wayanad | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Cabin in Irulam ₹16,000 for 2 nights · ★ 5.0 | route /s/Wayanad | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Irulam ₹15,000 for 2 nights · ★ 5.0 | route /s/Wayanad | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Vayittiri ₹6,770 for 2 nights · ★ 4.86 | route /s/Wayanad | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Chundale ₹8,524 for 2 nights · ★ 5.0 | route /s/Wayanad | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | See all | route /s/Wayanad | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Apartment in Benaulim ₹12,763 for 2 nights · ★ 4.92 | route /s/South%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Dabolim ₹7,500 for 2 nights · ★ 4.93 | route /s/South%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Apartment in Dabolim ₹9,800 for 2 nights · ★ 5.0 | route /s/South%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in South Goa ₹12,544 for 2 nights · ★ 4.98 | route /s/South%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Majorda ₹3,936 for 2 nights · ★ 4.83 | route /s/South%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Varca ₹6,917 for 2 nights · ★ 4.97 | route /s/South%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Apartment in Dabolim ₹11,800 for 2 nights · ★ 4.98 | route /s/South%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Varca ₹11,381 for 2 nights · ★ 5.0 | route /s/South%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | See all | route /s/South%20Goa | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Iduhatty ₹17,360 for 2 nights · ★ 4.78 | route /s/Ooty | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Cottage in Ooty ₹23,876 for 2 nights · ★ 4.86 | route /s/Ooty | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Villa in The Nilgiris ₹22,020 for 2 nights · ★ 4.82 | route /s/Ooty | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Villa in Ooty ₹27,895 for 2 nights · ★ 4.97 | route /s/Ooty | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Cottage in Ooty ₹26,402 for 2 nights · ★ 4.84 | route /s/Ooty | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Adikaratti ₹16,063 for 2 nights · ★ 5.0 | route /s/Ooty | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Cottage in Ooty ₹17,655 for 2 nights · ★ 4.86 | route /s/Ooty | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Ooty ₹21,250 for 2 nights · ★ 4.86 | route /s/Ooty | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | See all | route /s/Ooty | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Andheri ₹21,878 for 2 nights · ★ 5.0 | route /s/Mumbai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Bandra East ₹28,998 for 2 nights · ★ 4.94 | route /s/Mumbai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Santacruz East ₹19,998 for 2 nights · ★ 5.0 | route /s/Mumbai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Versova ₹22,999 for 2 nights · ★ 5.0 | route /s/Mumbai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Santacruz East ₹19,998 for 2 nights · ★ 4.92 | route /s/Mumbai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Versova ₹20,339 for 2 nights · ★ 5.0 | route /s/Mumbai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Andheri ₹22,394 for 2 nights · ★ 5.0 | route /s/Mumbai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Bandra East ₹31,998 for 2 nights · ★ 4.95 | route /s/Mumbai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | See all | route /s/Mumbai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Dubai ₹30,659 for 2 nights · ★ 4.77 | route /s/Dubai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Dubai ₹54,145 for 2 nights · ★ 5.0 | route /s/Dubai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Marsa Dubai ₹54,322 for 2 nights · ★ 4.95 | route /s/Dubai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Dubai ₹44,922 for 2 nights · ★ 5.0 | route /s/Dubai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Dubai ₹22,557 for 2 nights · ★ 4.83 | route /s/Dubai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Apartment in Dubai ₹47,074 for 2 nights · ★ 4.86 | route /s/Dubai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Dubai ₹13,093 for 2 nights · ★ 4.89 | route /s/Dubai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Dubai ₹45,234 for 2 nights · ★ 4.97 | route /s/Dubai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | See all | route /s/Dubai | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Puducherry ₹11,482 for 2 nights · ★ 4.75 | route /s/Puducherry | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Room in Periyamudaliyar Chavadi ₹2,897 for 2 nights · ★ 4.85 | route /s/Puducherry | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Puducherry ₹29,330 for 2 nights · ★ 4.92 | route /s/Puducherry | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Puducherry ₹23,999 for 2 nights · ★ 4.92 | route /s/Puducherry | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Home in Periyamudaliyar Chavadi ₹5,780 for 2 nights · ★ 5.0 | route /s/Puducherry | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Puducherry ₹13,000 for 2 nights · ★ 4.94 | route /s/Puducherry | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Puducherry ₹6,600 for 2 nights · ★ 4.88 | route /s/Puducherry | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | ♡ Flat in Puducherry ₹13,189 for 2 nights · ★ 4.9 | route /s/Puducherry | docs/pixel-audit/screenshots/map/20-homes.png |
+| /homes | See all | route /s/Puducherry | docs/pixel-audit/screenshots/map/20-homes.png |
+| /wishlists | Start exploring | route / | docs/pixel-audit/screenshots/map/34-wishlists.png |
+| /trips | View | route /rooms/anjuna-sea-breeze-apartment | docs/pixel-audit/screenshots/map/35-trips.png |
+| /trips | http://localhost:3000/messages | CLICK FAILED: page.goto: net::ERR_ABORTED at http://localhost:3000/messages |  |
+| /host | Switch to hosting | button on this page | docs/pixel-audit/screenshots/map/37-host-gate.png |
+| /account/identity | Aadhaar Passport Driving licence | button on this page | docs/pixel-audit/screenshots/map/38-identity.png |
+| /account/identity | Submit | disabled | docs/pixel-audit/screenshots/map/38-identity.png |
+| / | auth | CLICK FAILED: locator.click: Timeout 4000ms exceeded. |  |
+
+## Third-pass failures
+
+| Control | Error |
+| --- | --- |
+| listing | locator.click: Timeout 5000ms exceeded. |
+| http://localhost:3000/messages | page.goto: net::ERR_ABORTED at http://localhost:3000/messages |
+| auth | locator.click: Timeout 4000ms exceeded. |
+
+## Fourth pass
+
+| Page | Control | Result | Screenshot |
+| --- | --- | --- | --- |
+| /messages | page | Messages | docs/pixel-audit/screenshots/map/36-messages.png |
+| /messages | Explore homes | route / | docs/pixel-audit/screenshots/map/36-messages.png |
+| /rooms/anjuna-sea-breeze-apartment | page | Sea-breeze apartment steps from Anjuna beach | docs/pixel-audit/screenshots/map/27b-listing.png |
+| /rooms/anjuna-sea-breeze-apartment | Show all photos | photo tour | docs/pixel-audit/screenshots/map/28b-photos.png |
+| /rooms/anjuna-sea-breeze-apartment | CHECK-IN | calendar popover | docs/pixel-audit/screenshots/map/30b-checkin.png |
+| /rooms/anjuna-sea-breeze-apartment | Close | calendar closed | docs/pixel-audit/screenshots/map/30c-checkin-closed.png |
+| /rooms/anjuna-sea-breeze-apartment | GUESTS | guest menu | docs/pixel-audit/screenshots/map/32-guests.png |
+| /info/careers | page | Careers | docs/pixel-audit/screenshots/map/59-info-careers.png |
+| /info/investors | page | Investors | docs/pixel-audit/screenshots/map/60-info-investors.png |
+| /info/refer-experiences | page | Refer a friend to try experiences | docs/pixel-audit/screenshots/map/61-info-refer-experiences.png |
+| /info/refer-services | page | Refer a friend to try services | docs/pixel-audit/screenshots/map/62-info-refer-services.png |
+| / | Continue empty | Enter a phone number or email. | docs/pixel-audit/screenshots/map/18-auth-empty.png |
+| / | Continue with Google | local role step: Continue as | docs/pixel-audit/screenshots/map/19-auth-role.png |
+
+## Fourth-pass failures
+
+None.

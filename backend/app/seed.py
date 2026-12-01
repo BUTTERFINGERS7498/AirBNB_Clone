@@ -541,7 +541,7 @@ def ensure_past_stays(db: Session) -> None:
     inserts future bookings, so an already-seeded database never gets a past stay.
     Reads User, Listing, Booking, Review. Writes Booking and Review.
     """
-    guests = list(db.scalars(select(User).where(User.email.in_([g["email"] for g in GUESTS]))).all())
+    guests = list(db.scalars(select(User).where(User.role.in_(("guest", "both")))).all())
     if not guests:
         return
     cities = sorted({city for city in db.scalars(select(Listing.location_city)).all() if city})
@@ -585,6 +585,12 @@ def ensure_past_stays(db: Session) -> None:
             reviewed = db.scalar(
                 select(Review).where(Review.listing_id == listing.id, Review.author_id == guest.id)
             )
+            # The first city stays unreviewed so Trips can show "Write a review".
+            if city_index == 0:
+                if reviewed is not None and reviewed.text.startswith("A comfortable stay in"):
+                    db.delete(reviewed)
+                    changed = True
+                continue
             if reviewed is None:
                 db.add(
                     Review(

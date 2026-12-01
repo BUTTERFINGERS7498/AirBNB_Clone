@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { ToastProvider } from "@/components/ToastProvider";
 import { WishlistProvider } from "@/components/WishlistState";
 import "./globals.css";
+import "./pixel-search.css";
+import "./pixel-home.css";
 
 export const metadata: Metadata = {
   title: "Airbnb | Holiday rentals, cabins, beach houses & more",

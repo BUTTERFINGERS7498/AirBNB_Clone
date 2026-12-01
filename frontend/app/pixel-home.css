@@ -1,0 +1,72 @@
+/* Homepage chrome measured against airbnb.co.in at 1440×900, en-IN / INR. */
+
+.header-tabs {
+  position: relative;
+  margin-top: 11px;
+  grid-template-columns: 66px 104px 125px 106px;
+  gap: 35px;
+}
+
+.header-tab-all,
+.header-tab-homes,
+.header-tab-experiences,
+.header-tab-services {
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.header-tab-services { margin-left: -3px; }
+
+.tab-icon-scale { transform: none; }
+
+.header-tab.active::after { content: none; }
+
+.header-tabs::after {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: 3px;
+  width: 60px;
+  height: 3px;
+  background: #222;
+  pointer-events: none;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), width 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.header-tabs:has(.header-tab-homes.active)::after {
+  width: 98px;
+  transform: translateX(101px);
+}
+
+.header-tabs:has(.header-tab-experiences.active)::after {
+  width: 119px;
+  transform: translateX(240px);
+}
+
+.header-tabs:has(.header-tab-services.active)::after {
+  width: 100px;
+  transform: translateX(397px);
+}
+
+.header-shell.is-collapsed .header-tabs::after { opacity: 0; }
+
+.header-round {
+  background: #f2f2f2;
+  border: 0;
+}
+
+.header-round:hover {
+  background: #e8e8e8;
+  box-shadow: none;
+}
+
+.search-field.where { flex-basis: 281px; max-width: 281px; }
+.search-field.when { flex-basis: 287px; max-width: 287px; }
+.search-divider { background: #ddd; }
+
+.header-search-row .search-pill > .search-circle { right: 10px; }
+
+.home-main { padding-top: 63px; }
+
+.home-rail-head { padding-bottom: 18px; }

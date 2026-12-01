@@ -50,12 +50,12 @@ export default function HomeClient({ destinations }: HomeClientProps) {
   return (
     <main className="home-main">
       <div hidden={mode !== "all"}>
-        <DestinationRail destinations={destinations} />
         <StayRail
           title="Guest favourite homes in North Goa"
           subtitle="Indian guests often rate these homes highly"
           items={GUEST_FAVOURITES}
         />
+        <DestinationRail destinations={destinations} />
         {HOME_RAILS.map((rail) =>
           rail.kind === "service" ? (
             <ServiceRail key={rail.title} rail={rail} />

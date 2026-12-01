@@ -244,7 +244,9 @@ function MonthGrid({
               <button
                 type="button"
                 disabled={isBlocked}
+                data-date={cell}
                 className={`stay-cal-day ${start ? "is-start" : ""} ${end ? "is-end" : ""}`}
+                onMouseDown={(event) => event.stopPropagation()}
                 onClick={() => onPick(cell)}
               >
                 {Number(cell.slice(-2))}

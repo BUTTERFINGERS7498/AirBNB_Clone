@@ -1,0 +1,497 @@
+{
+  "pages": [
+    {
+      "url": "/",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/01-home.png",
+      "controlCount": 187,
+      "note": "logged-out home"
+    },
+    {
+      "url": "/homes",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/02-tab-homes.png",
+      "controlCount": 164,
+      "note": "tab Homes"
+    },
+    {
+      "url": "/experiences",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/03-tab-experiences.png",
+      "controlCount": 89,
+      "note": "tab Experiences"
+    },
+    {
+      "url": "/services",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/04-tab-services.png",
+      "controlCount": 89,
+      "note": "tab Services"
+    },
+    {
+      "url": "/",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/05-tab-all.png",
+      "controlCount": 187,
+      "note": "tab All"
+    },
+    {
+      "url": "/",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/06-home-where.png",
+      "controlCount": 203,
+      "note": "where suggestions"
+    },
+    {
+      "url": "/",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/07-home-when.png",
+      "controlCount": 228,
+      "note": "when dates"
+    },
+    {
+      "url": "/",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/09-home-who.png",
+      "controlCount": 195,
+      "note": "who guests"
+    },
+    {
+      "url": "/",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/14-language-dialog.png",
+      "controlCount": 213,
+      "note": "language dialog"
+    },
+    {
+      "url": "/",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/15-currency-dialog.png",
+      "controlCount": 205,
+      "note": "currency dialog"
+    },
+    {
+      "url": "/",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/16-account-menu.png",
+      "controlCount": 196,
+      "note": "account menu"
+    },
+    {
+      "url": "/",
+      "heading": "Log in or sign up",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/17-auth-modal.png",
+      "controlCount": 195,
+      "note": "auth modal"
+    },
+    {
+      "url": "/experiences",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/21-experiences.png",
+      "controlCount": 89,
+      "note": "HTTP 200"
+    },
+    {
+      "url": "/services",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/22-services.png",
+      "controlCount": 89,
+      "note": "HTTP 200"
+    },
+    {
+      "url": "/services",
+      "heading": "Destinations for you",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/23-services-type.png",
+      "controlCount": 98,
+      "note": "service type panel"
+    },
+    {
+      "url": "/s/goa",
+      "heading": "Over 18 homes",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/24-search-goa.png",
+      "controlCount": 94,
+      "note": "HTTP 200"
+    },
+    {
+      "url": "/s/goa",
+      "heading": "Over 18 homes",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/26-filters.png",
+      "controlCount": 96,
+      "note": "filters modal"
+    },
+    {
+      "url": "/s/goa",
+      "heading": "Over 18 homes",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/27-listing.png",
+      "controlCount": 94,
+      "note": "first card from /s/goa"
+    },
+    {
+      "url": "/rooms/anjuna-sea-breeze-apartment",
+      "heading": "Sea-breeze apartment steps from Anjuna beach",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/28-photos.png",
+      "controlCount": 95,
+      "note": "photo tour"
+    },
+    {
+      "url": "/rooms/anjuna-sea-breeze-apartment",
+      "heading": "Sea-breeze apartment steps from Anjuna beach",
+      "title": "Airbnb | Holiday rentals, cabins, beach houses & more",
+      "screenshot": "docs/pixel-audit/screenshots/map/30-checkin.png",
+      "controlCount": 92,
+      "note": "check-in calendar"
+    }
+  ],
+  "dead": [
+    {
+      "control": "auth modal",
+      "error": "locator.click: Error: strict mode violation: getByRole('button', { name: 'Continue' }) resolved to 3 elements:"
+    },
+    {
+      "control": "http://localhost:3000/homes",
+      "error": "page.goto: Timeout 45000ms exceeded."
+    },
+    {
+      "control": "listing /rooms/anjuna-sea-breeze-apartment",
+      "error": "locator.click: Error: strict mode violation: getByRole('button', { name: 'Next month' }) resolved to 2 elements:"
+    },
+    {
+      "control": "http://localhost:3000/wishlists",
+      "error": "page.goto: Timeout 45000ms exceeded."
+    },
+    {
+      "control": "http://localhost:3000/trips",
+      "error": "page.goto: Timeout 45000ms exceeded."
+    },
+    {
+      "control": "http://localhost:3000/messages",
+      "error": "page.goto: Timeout 45000ms exceeded."
+    },
+    {
+      "control": "http://localhost:3000/host",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/host"
+    },
+    {
+      "control": "http://localhost:3000/account/identity",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/account/identity"
+    },
+    {
+      "control": "/info/help-centre",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/help-centre"
+    },
+    {
+      "control": "/info/safety",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/safety"
+    },
+    {
+      "control": "/info/aircover",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/aircover"
+    },
+    {
+      "control": "/info/anti-discrimination",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/anti-discrimination"
+    },
+    {
+      "control": "/info/disability-support",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/disability-support"
+    },
+    {
+      "control": "/info/cancellation",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/cancellation"
+    },
+    {
+      "control": "/info/neighbourhood",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/neighbourhood"
+    },
+    {
+      "control": "/info/host-home",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/host-home"
+    },
+    {
+      "control": "/info/host-hotel",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/host-hotel"
+    },
+    {
+      "control": "/info/host-experience",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/host-experience"
+    },
+    {
+      "control": "/info/host-service",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/host-service"
+    },
+    {
+      "control": "/info/aircover-hosts",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/aircover-hosts"
+    },
+    {
+      "control": "/info/hosting-resources",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/hosting-resources"
+    },
+    {
+      "control": "/info/community",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/community"
+    },
+    {
+      "control": "/info/hosting-responsibly",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/hosting-responsibly"
+    },
+    {
+      "control": "/info/hosting-class",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/hosting-class"
+    },
+    {
+      "control": "/info/co-host",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/co-host"
+    },
+    {
+      "control": "/info/refer-host",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/refer-host"
+    },
+    {
+      "control": "/info/summer-release",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/summer-release"
+    },
+    {
+      "control": "/info/newsroom",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/newsroom"
+    },
+    {
+      "control": "/info/careers",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/careers"
+    },
+    {
+      "control": "/info/investors",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/investors"
+    },
+    {
+      "control": "/info/refer-experiences",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/refer-experiences"
+    },
+    {
+      "control": "/info/refer-services",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/refer-services"
+    },
+    {
+      "control": "/info/emergency-stays",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/emergency-stays"
+    },
+    {
+      "control": "/info/privacy",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/privacy"
+    },
+    {
+      "control": "/info/terms",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/terms"
+    },
+    {
+      "control": "/info/company-details",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/company-details"
+    },
+    {
+      "control": "demo switch to hosting",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/"
+    },
+    {
+      "control": "http://localhost:3000/host/today",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/host/today"
+    },
+    {
+      "control": "http://localhost:3000/host/calendar",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/host/calendar"
+    },
+    {
+      "control": "switch back to traveling and log out",
+      "error": "locator.click: Timeout 20000ms exceeded."
+    }
+  ],
+  "errors": [
+    {
+      "label": "auth modal",
+      "error": "locator.click: Error: strict mode violation: getByRole('button', { name: 'Continue' }) resolved to 3 elements:"
+    },
+    {
+      "label": "http://localhost:3000/homes",
+      "error": "page.goto: Timeout 45000ms exceeded."
+    },
+    {
+      "label": "listing /rooms/anjuna-sea-breeze-apartment",
+      "error": "locator.click: Error: strict mode violation: getByRole('button', { name: 'Next month' }) resolved to 2 elements:"
+    },
+    {
+      "label": "http://localhost:3000/wishlists",
+      "error": "page.goto: Timeout 45000ms exceeded."
+    },
+    {
+      "label": "http://localhost:3000/trips",
+      "error": "page.goto: Timeout 45000ms exceeded."
+    },
+    {
+      "label": "http://localhost:3000/messages",
+      "error": "page.goto: Timeout 45000ms exceeded."
+    },
+    {
+      "label": "http://localhost:3000/host",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/host"
+    },
+    {
+      "label": "http://localhost:3000/account/identity",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/account/identity"
+    },
+    {
+      "label": "/info/help-centre",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/help-centre"
+    },
+    {
+      "label": "/info/safety",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/safety"
+    },
+    {
+      "label": "/info/aircover",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/aircover"
+    },
+    {
+      "label": "/info/anti-discrimination",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/anti-discrimination"
+    },
+    {
+      "label": "/info/disability-support",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/disability-support"
+    },
+    {
+      "label": "/info/cancellation",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/cancellation"
+    },
+    {
+      "label": "/info/neighbourhood",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/neighbourhood"
+    },
+    {
+      "label": "/info/host-home",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/host-home"
+    },
+    {
+      "label": "/info/host-hotel",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/host-hotel"
+    },
+    {
+      "label": "/info/host-experience",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/host-experience"
+    },
+    {
+      "label": "/info/host-service",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/host-service"
+    },
+    {
+      "label": "/info/aircover-hosts",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/aircover-hosts"
+    },
+    {
+      "label": "/info/hosting-resources",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/hosting-resources"
+    },
+    {
+      "label": "/info/community",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/community"
+    },
+    {
+      "label": "/info/hosting-responsibly",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/hosting-responsibly"
+    },
+    {
+      "label": "/info/hosting-class",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/hosting-class"
+    },
+    {
+      "label": "/info/co-host",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/co-host"
+    },
+    {
+      "label": "/info/refer-host",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/refer-host"
+    },
+    {
+      "label": "/info/summer-release",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/summer-release"
+    },
+    {
+      "label": "/info/newsroom",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/newsroom"
+    },
+    {
+      "label": "/info/careers",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/careers"
+    },
+    {
+      "label": "/info/investors",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/investors"
+    },
+    {
+      "label": "/info/refer-experiences",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/refer-experiences"
+    },
+    {
+      "label": "/info/refer-services",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/refer-services"
+    },
+    {
+      "label": "/info/emergency-stays",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/emergency-stays"
+    },
+    {
+      "label": "/info/privacy",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/privacy"
+    },
+    {
+      "label": "/info/terms",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/terms"
+    },
+    {
+      "label": "/info/company-details",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/info/company-details"
+    },
+    {
+      "label": "demo switch to hosting",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/"
+    },
+    {
+      "label": "http://localhost:3000/host/today",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/host/today"
+    },
+    {
+      "label": "http://localhost:3000/host/calendar",
+      "error": "page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/host/calendar"
+    },
+    {
+      "label": "switch back to traveling and log out",
+      "error": "locator.click: Timeout 20000ms exceeded."
+    }
+  ],
+  "animations": [
+    "Home header on scroll: shell height 193px, about 90ms after wheel 97px, settled 97px. Search pill height, radius, shadow, and the round search button move over 0.45s (cubic-bezier 0.2, 0, 0, 1). Tab row opacity fades over 0.175s.",
+    "Tab Homes: URL /homes. Header shell stayed 193px; search pill box 850x66 after 80ms. Tab switch is a state swap (history.pushState), not a full document navigation.",
+    "Tab Experiences: URL /experiences. Header shell stayed 193px; search pill box 850x66 after 80ms. Tab switch is a state swap (history.pushState), not a full document navigation.",
+    "Tab Services: URL /services. Header shell stayed 193px; search pill box 850x66 after 80ms. Tab switch is a state swap (history.pushState), not a full document navigation.",
+    "Tab All: URL /. Header shell stayed 193px; search pill box 850x66 after 80ms. Tab switch is a state swap (history.pushState), not a full document navigation.",
+    "Destination rail Next: first card x 42 to -226 after 400ms (horizontal scroll of the rail)."
+  ],
+  "rowCount": 2943
+}

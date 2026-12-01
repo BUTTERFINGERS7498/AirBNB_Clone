@@ -40,7 +40,12 @@ export default function BookingCard({
   useEffect(() => {
     if (!datesOpen) return;
     function onPointer(event: MouseEvent) {
-      if (!cardRef.current?.contains(event.target as Node)) setDatesOpen(false);
+      const node = event.target;
+      if (!(node instanceof Node)) return;
+      const el = node instanceof Element ? node : node.parentElement;
+      if (el?.closest("[data-date-popover]")) return;
+      if (cardRef.current?.contains(node)) return;
+      setDatesOpen(false);
     }
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") setDatesOpen(false);
@@ -128,10 +133,16 @@ export default function BookingCard({
       </div>
     <aside className="booking-card" aria-label="Booking">
       <div className="booking-price-row">
-        <div>
-          <strong>{formatINR(headline)}</strong>
-          <span>{nights > 0 ? ` for ${nights} night${nights === 1 ? "" : "s"}` : " night"}</span>
-        </div>
+        {nights > 0 ? (
+          <div>
+            <strong>{formatINR(headline)}</strong>
+            <span>{` for ${nights} night${nights === 1 ? "" : "s"}`}</span>
+          </div>
+        ) : (
+          <button type="button" className="add-dates-link" onClick={() => openDates("in")}>
+            Add dates for prices
+          </button>
+        )}
       </div>
 
       <div className="booking-fields">
@@ -177,7 +188,7 @@ export default function BookingCard({
       </div>
 
       {datesOpen ? (
-        <div className="date-popover">
+        <div className="date-popover" data-date-popover="" onMouseDown={(event) => event.stopPropagation()}>
           <DateRangeCalendar
             listingId={listing.id}
             locationLabel={listing.location_city}
@@ -194,8 +205,19 @@ export default function BookingCard({
 
       {checkIn ? <p className="free-cancel">Free cancellation before {cancelBefore(checkIn)}</p> : null}
 
-      <button type="button" className="primary-btn reserve-btn" onClick={reserve} disabled={busy}>
-        {busy ? "Reserving…" : "Reserve"}
+      <button
+        type="button"
+        className="primary-btn reserve-btn"
+        onClick={() => {
+          if (!checkIn || !checkOut) {
+            openDates("in");
+            return;
+          }
+          void reserve();
+        }}
+        disabled={busy}
+      >
+        {busy ? "Reserving…" : checkIn && checkOut ? "Reserve" : "Check availability"}
       </button>
       <p className="charge-note">You won&apos;t be charged yet</p>
 
